@@ -1,18 +1,18 @@
+from classe_carta import Carta
 from classe_mazzo import Mazzo
 from classe_mano import Mano
 
-# --- SCRIPT PRINCIPALE ---
+if __name__ == "__main__":
+    semi = ['♠', '♥', '♦', '♣']
+    valori = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
+    carte = [Carta(seme, valore) for seme in semi for valore in valori]
 
-semi = ['♠', '♥', '♦', '♣']
-valori = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
-carte = [f"{valore}{seme}" for seme in semi for valore in valori]
+    mazzo = Mazzo(carte)
+    mazzo.mescola()
 
-mazzo = Mazzo(carte)
-mazzo.mescola()
-
-for i in range(5):
-    carte_in_mano = mazzo.pesca()
-    
-mano = Mano(carte_in_mano)
-
-print("Le tue 5 carte sono:")
+    mano = Mano()
+    for _ in range(5):
+        mano.aggiungi_carta(mazzo.pesca())
+        
+    print("Le tue 5 carte sono:")
+    print(mano)

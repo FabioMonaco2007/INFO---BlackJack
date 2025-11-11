@@ -17,5 +17,3 @@ class Mano:
         for carta in self.__carte:
             stringa += str(carta) + "\n"
         return stringa
-
-        
